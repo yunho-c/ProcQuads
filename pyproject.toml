@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "procquads"
+dynamic = ["version"]
+description = "ProcQuads: a Python package scaffold (replace with real description)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["scaffold", "template", "python", "package"]
+classifiers = [
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+  "License :: Other/Proprietary License",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/your-org/ProcQuads"
+Repository = "https://github.com/your-org/ProcQuads"
+Issues = "https://github.com/your-org/ProcQuads/issues"
+
+[project.scripts]
+procquads = "procquads.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=4.1",
+  "ruff>=0.6.9",
+  "mypy>=1.13.0",
+  "pre-commit>=3.8.0",
+  "build>=1.2.1",
+  "twine>=5.1.1",
+]
+
+[tool.hatch.version]
+path = "src/procquads/_version.py"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+  "-q",
+  "--cov=procquads",
+  "--cov-report=term-missing",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = ["E203", "E266", "E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.9"
+strict_equality = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+show_error_codes = true
+pretty = true
+
